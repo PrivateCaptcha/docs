@@ -24,6 +24,7 @@ Attribute | Values | Description
 `data-theme` | `light`, `dark`, `auto` | Widget theme (`light` is default, `auto` follows system theme)
 `data-styles` | `{valid CSS}` | Overrides for host variables of the widget's web component, on top of theme.
 `data-store-variable` | `{JS variable name}` | If present, attaches Captcha Object to the html element (helps with multiple widgets on a page)
+`data-string-set` | `default` or `not-a-robot` | Switches set of strings (2 versions available: `"Click to verify"` and `"I am not a robot"`)
 
 ### Notes and examples
 
@@ -74,6 +75,23 @@ Here's the list of currently supported languages:
 - Eesti (`et`)
 - Українська (`uk`)
 - Türkçe (`tr`)
+- Magyar (`hu`)
+- Български (`bg`)
+- Čeština (`cs`)
+- Dansk (`da`)
+- Ελληνικά (`el`)
+- Gaeilge (`ga`)
+- Hrvatski (`hr`)
+- Lietuvių (`lt`)
+- Latviešu (`lv`)
+- Malti (`mt`)
+- Português (`pt`)
+- Română (`ro`)
+- Slovenčina (`sk`)
+- Slovenščina (`sl`)
+- Català (`ca`)
+- Íslenska (`is`)
+- Српски (ћирилица) (`sr`)
 
 Here's how to localize a widget:
 ```diff {filename="index.html"}
@@ -155,6 +173,15 @@ However, in case of multiple widgets, you can assign this attribute to a variabl
     Submit
 </button>
 ```
+
+#### `data-string-set`
+
+There're 2 string sets available:
+
+- (default) Main label is `"Click to verify"`
+- Main label is `"I am not a robot"`
+
+You can switch between the two using an attribute `data-string-set="not-a-robot"` or via `stringSet` member of `setOptions` API of [explicit rendering](#explicit-rendering).
 
 #### `data-state`
 
