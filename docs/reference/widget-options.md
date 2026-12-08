@@ -60,7 +60,8 @@ Attribute | Values | Description
 
 > NOTE: by default `data-lang` attribute's value is `auto` which will attempt to get the current page language and fallback to English. If you want widget to have a static language, add this attribute.
 
-Here's the list of currently supported languages:
+
+{{% details title="List of currently supported languages" closed="true" %}}
 
 - English (`en`)
 - Deutsch (`de`)
@@ -92,6 +93,8 @@ Here's the list of currently supported languages:
 - Català (`ca`)
 - Íslenska (`is`)
 - Српски (ћирилица) (`sr`)
+
+{{% /details %}}
 
 Here's how to localize a widget:
 ```diff {filename="index.html"}
