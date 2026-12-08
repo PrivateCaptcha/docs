@@ -3,6 +3,16 @@ title: "Changelog"
 date: 2026-03-19T08:43:58+01:00
 ---
 
+## 1.48.0 - 2026-12-08
+
+- Show detailed User-Agent stats in the dashboard
+- Pre-create API key during onboarding and first property setup
+- Store difficulty rules usage itemized in ClickHouse (previusly just totals)
+- Move to ML-DSA-44 for [licenses](https://privatecaptcha.com/self-hosting/)
+- Add more EU languages to the widget
+- Improve headless browser client-side detection
+- Few bugfixes
+
 ## 1.47.0 - 2026-11-17
 
 - Add [automation detection]({{< relref "docs/reference/rules.md#client-side-detection" >}}) on the client-side with difficulty rules on the backend
