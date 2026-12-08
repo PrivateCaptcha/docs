@@ -6,7 +6,7 @@
 - Pre-create API key during onboarding and first property setup
 - Store difficulty rules usage itemized in ClickHouse (previusly just totals)
 - Move to ML-DSA-44 for [licenses](https://privatecaptcha.com/self-hosting/)
-- Add more EU languages to the widget
+- Add more [EU languages]({{< relref "docs/reference/widget-options.md#data-lang" >}}) to the widget
 - Improve headless browser client-side detection
 - Few bugfixes
 

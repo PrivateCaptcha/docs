@@ -125,14 +125,14 @@ Improvements related to negative caching
 
 <meta
   property="article:modified_time"
-  content="2026-12-08T09:58:57+02:00">
+  content="2026-12-08T10:07:44+02:00">
 
 
 
 	<meta itemprop="name" content="Changelog">
 	<meta itemprop="description" content="1.48.0 (2026-12-08) Show detailed User-Agent stats in the dashboard Pre-create API key during onboarding and first property setup Store difficulty rules usage itemized in ClickHouse (previusly just totals) Move to ML-DSA-44 for licenses Add more EU languages to the widget Improve headless browser client-side detection Few bugfixes 1.47.0 (2026-11-17) Add automation detection on the client-side with difficulty rules on the backend Add whitelabeled widget support More customizations for the widget style Add letters to verification codes Add system difficulty rules that are applied if there’re no custom ones Various security bugfixes and dependency updates 1.46.0 (2026-10-20) Support for Edge protection to fight scrapers Add command-line mode to check config validity Improve shutdown/restart time drastically Various bugfixes 1.45.0 (2026-10-05) Support for memory-hard (Argon2id) challenges Auto theme support widget (based on system/website theme) “On load” click mode for widget (solves challenge immediately after load) Accessibility improvements for captcha widget (reduced motion) Improve widget’s reCAPTCHA compatibility for manual rendering Multiple bugfixes 1.44.0 (2026-09-25) Significant optimization (~x4) of the client-side JS solver (in WASM) 1.43.1 (2026-09-22) Save much more puzzle/verification stats in ClickHouse for User-Agent and IPs Refactor sessions to use more Postgres for authoritative state Add TYPO3 and Vue.js integration Add brand styling to usage reports (emails) Notify org owner when member accepts the invite Show tips in the portal sometimes Use online verification rate into difficulty calculation Stop purging data of soft-deleted properties (affects account usage/billing) A lot of bugfixes 1.42.1 (2026-08-25) Difficulty rules for stale browser version detection Reports tab for orgs Weekly/Monthly reports now include protection highlights (bot attacks etc.) Magento 2 added to the setup Security-related minor bugfixes 1.41.0 (2026-08-14) Multiple bugfixes (mostly security-related) 1.38.0 (2026-07-05) Complete redesign (to match main website theme) Improvements related to negative caching 1.37.0 (2026-06-12) includes 1.36.0 changelog">
 	<meta itemprop="datePublished" content="2026-03-19T08:43:58+01:00">
-	<meta itemprop="dateModified" content="2026-12-08T09:58:57+02:00">
+	<meta itemprop="dateModified" content="2026-12-08T10:07:44+02:00">
 	<meta itemprop="wordCount" content="1671">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Changelog">
@@ -1484,7 +1484,7 @@ Improvements related to negative caching
 <li>Move to ML-DSA-44 for <a href="https://privatecaptcha.com/self-hosting/" target="_blank" rel="noopener">licenses<svg class="hx:inline hx:rtl:rotate-270 hx:align-baseline" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
  <path d="m9.1716 7.7574h7.0711m0 0v7.0711m0-7.0711-8.4853 8.4853" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></a></li>
-<li>Add more EU languages to the widget</li>
+<li>Add more <a href="/docs/reference/widget-options/#data-lang">EU languages</a> to the widget</li>
 <li>Improve headless browser client-side detection</li>
 <li>Few bugfixes</li>
 </ul>
@@ -1889,7 +1889,7 @@ Improvements related to negative caching
         </div>
         
     <div class="hx:mt-12 hx:mb-8 hx:block hx:text-xs hx:text-gray-500 hx:ltr:text-right hx:rtl:text-left hx:dark:text-gray-400">
-      Last updated on <time datetime="2026-12-08T09:58:57.000Z">December 8, 2026</time></div><div class="hx:mb-8 hx:flex hx:items-center hx:border-t hx:pt-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-neutral-400 hx:dark:contrast-more:border-neutral-400 hx:print:hidden"><a
+      Last updated on <time datetime="2026-12-08T10:07:44.000Z">December 8, 2026</time></div><div class="hx:mb-8 hx:flex hx:items-center hx:border-t hx:pt-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-neutral-400 hx:dark:contrast-more:border-neutral-400 hx:print:hidden"><a
         href="/docs/faq/"
         title="FAQ"
         class="hx:flex hx:max-w-[50%] hx:items-center hx:gap-1 hx:py-4 hx:text-base hx:font-medium hx:text-gray-600 hx:transition-colors [word-break:break-word] hx:hover:text-primary-600 hx:dark:text-gray-300 hx:md:text-lg hx:ltr:pr-4 hx:rtl:pl-4"
