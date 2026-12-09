@@ -104,7 +104,7 @@ jobs:
           site="$RUNNER_TEMP/public"
           test -s "$site/index.html"
           test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          rsync -a --checksum --delete --exclude='/.git' --exclude='/.github' --exclude='/.gitignore' "$site/" ./
+          rsync -a --checksum --delete --exclude='/.git' "$site/" ./
           git add --all
           if git diff --cached --quiet; then
             echo "No website changes to publish."

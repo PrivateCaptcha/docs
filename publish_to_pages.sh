@@ -23,7 +23,7 @@ echo "Removing existing files"
 rm -rf public/*
 
 echo "Generating site"
-hugo --ignoreCache
+hugo --ignoreCache --minify
 
 mkdir -p public/.github/workflows
 cp -v .github/workflows/deploy.yaml public/.github/workflows/
