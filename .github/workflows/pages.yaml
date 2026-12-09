@@ -31,7 +31,7 @@ jobs:
     outputs:
       artifact-id: ${{ steps.website.outputs.artifact-id }}
     env:
-      HUGO_VERSION: 0.146.0
+      HUGO_VERSION: 0.163.3
     steps:
       - name: Checkout
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
@@ -47,6 +47,26 @@ jobs:
 
       - name: Build
         run: hugo --minify
+
+      - name: Preview website changes
+        run: |
+          preview="$RUNNER_TEMP/pages-preview"
+          git worktree add --detach "$preview" origin/pages
+
+          rsync -a --checksum --delete \
+            --exclude='/.git' \
+            --exclude='/.github' \
+            --exclude='/.gitignore' \
+            public/ "$preview/"
+
+          git -C "$preview" add --all
+
+          {
+            echo "## Website changes"
+            echo '```'
+            git -C "$preview" diff --cached --stat --summary
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload website build
         id: website
