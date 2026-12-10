@@ -1,13 +1,49 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver"
   ],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "rebaseWhen": "auto",
+  "postUpdateOptions": ["gomodTidy"],
+  "prConcurrentLimit": 5,
+  "automerge": false,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "ignoreTests": false,
+  "internalChecksAsSuccess": false,
   "packageRules": [
     {
+      "description": "Default to manual merging unless explicitly allowed below",
+      "matchPackageNames": ["*"],
+      "automerge": false
+    },
+    {
+      "description": "Automerge patch and minor updates of Go modules hosted at golang.org and github.com",
       "matchManagers": ["gomod"],
-      "matchDepTypes": ["indirect"],
-      "enabled": true
+      "matchDatasources": ["go"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Enable updates to the Go version directive in go.mod",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["golang"],
+      "matchDepNames": ["go"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Keep Go version patch updates separate from minor updates",
+      "matchDatasources": ["golang-version"],
+      "separateMinorPatch": true
+    },
+    {
+      "description": "Automerge Go language and toolchain patch updates only",
+      "matchDatasources": ["golang-version"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
     }
   ]
 }
