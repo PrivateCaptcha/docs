@@ -44,6 +44,13 @@
       "matchDatasources": ["golang-version"],
       "matchUpdateTypes": ["patch"],
       "automerge": true
+    },
+    {
+        "description": "Automerge patch GitHub Actions updates",
+        "matchManagers": ["github-actions"],
+        "matchDepTypes": ["action", "workflow"],
+        "matchUpdateTypes": ["patch"],
+        "automerge": true
     }
   ]
 }
