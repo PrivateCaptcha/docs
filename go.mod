@@ -1,3 +1,3 @@
 module github.com/imfing/hextra-starter-template
 
-go 1.26.11
+go 1.27.4
