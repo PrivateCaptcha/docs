@@ -15,6 +15,12 @@ We'll go through all property settings that you can change.
 
 You set domain when you create the property in the Portal. You can change the property name, but you **cannot** change Domain in settings.
 
+### Domain availability
+
+On `main` (pending a tagged release), the registrable domains used by the Private Captcha API, Portal, and CDN are reserved, including their subdomains. If your organization is on a trial, you may also be unable to add a domain already covered by an unrelated organization with an active paid subscription. This includes subdomains if the existing property has **Allow subdomains** enabled.
+
+Unicode and Punycode versions of the same hostname are treated as equivalent for these checks. If you see “This domain is unavailable,” contact support.
+
 ### Subdomains
 
 ![Property settings subdomains](/images/reference/property-settings-subdomains.png)
@@ -121,3 +127,7 @@ Extended script is already supported in our integrations:
 Edge protection allows you to challenge visitors (or bots) before they reach your website.
 
 Documentation is available in a [separate page]({{< relref "docs/reference/edge-protection.md" >}}).
+
+## Reports
+
+On `main` (pending a tagged release), the property's **Reports** tab shows **Requesters**. It counts distinct client groups (operating system, browser, and major browser version) and networks (IPv4 `/16` and IPv6 `/32` prefixes). The table shows puzzle issuance and verification counts for up to five groups of each type. Requester data uses completed UTC days.

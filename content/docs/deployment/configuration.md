@@ -55,7 +55,7 @@ Variable | Example | Description
 `PC_COUNTRY_CODE_HEADER` | `CDN-RequestCountryCode` | HTTP header with 2-letter country code (usually comes from your CDN provider)
 `EE_AUDIT_LOGS_DAYS` | `365` | Enterprise-only config for retention period of audit log history (defaults to `365`)
 `PC_MAINTENANCE_JOB_CONCURRENCY` | `2` | How many maintenance jobs can run in parallel (tune up on a more powerful server)
-`PC_FINGERPRINT_HEADER` | `CDN-JA4` | HTTP header with a fingerprint hash, used for puzzle difficulty calculation instead of IP address.
+`PC_FINGERPRINT_HEADER` | `CDN-JA4` | CDN or proxy header with a fingerprint used to identify puzzle requesters. If no fingerprint is supplied, the server uses the client IP.
 `PC_WIDGET_NOTICE` | `Hello world` | A string that will be shown as a `notice` tooltip on all widgets that have `show_notice` set to `TRUE`.
 `CACHE_DIRECTORY` | `/var/lib/pc/cache` | Local path, if not empty, will be used for cache persistence between restarts (NOTE: no `PC_` prefix)
 `PC_GRADUAL_DATA_CLEANUP` | `true` | If `true`, purges deleted property's usage data _before_ the account is deleted (`false` by default)
@@ -71,3 +71,17 @@ Variable | Example | Description
 
 > [!WARNING]
 > It's not recommended to modify leak rate configuration unless you **really** know what you're doing.
+
+### Puzzle fingerprinting
+
+On `main` (pending a tagged release), dynamic puzzle difficulty can use the client IP alongside the configured fingerprint and can account for changes in the networks associated with that fingerprint. Network tracking is skipped for client-IP headers, including the header configured by `PC_RATE_LIMIT_HEADER`.
+
+### Local administration
+
+On `main` (pending a tagged release), the following operations are available on `PC_LOCAL_ADDRESS`. Send the value of `PC_LOCAL_API_KEY` in the `X-API-Key` header.
+
+| Request | Purpose |
+| --- | --- |
+| `DELETE /throttling` | Clears cached per-user subscription checks on the receiving instance. |
+| `POST /maintenance/ondemand/backfill_property_domains_job` | Fills in canonical domain names for existing properties after migration `000148`. Optional JSON fields: `batch_size` (default `1000`) and `limit` (maximum number of batches; `0` processes all batches). |
+| `POST /maintenance/periodic/fingerprint_warmup_job` | Requests a refresh of the instance's puzzle fingerprint history from ClickHouse. The optional JSON `count` sets the number of profiles to load (default and maximum `100000`). The server schedules this job when ClickHouse is configured. |

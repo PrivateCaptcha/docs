@@ -32,6 +32,8 @@ Each form proxy has to be used with a captcha property (the point of "form proxy
 
 When you create a new form, a new corresponding [property]({{< relref "docs/reference/property-settings.md" >}}) is created. This property can be managed from the Form settings, but it cannot be moved or deleted independent of the form. You can configure various [difficulty rules]({{< relref "docs/reference/rules.md" >}}) for the captcha property and they will be taken into account when performing Form security check prior to forwarding the submission.
 
+On `main` (pending a tagged release), the domain you enter for the form must meet the same [domain availability requirements]({{< relref "docs/reference/property-settings.md#domain-availability" >}}) as a standalone property.
+
 ## Settings
 
 We'll go through all form settings that you can change.

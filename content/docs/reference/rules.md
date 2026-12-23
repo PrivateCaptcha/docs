@@ -186,6 +186,8 @@ When the request is matched to a few rules and same action is applied (e.g. `Dif
 
 Usage reports are available only on property level and show how many times property rules were triggered.
 
+On `main` (pending a tagged release), **Rule Usage** follows the period selected in the property's **Reports** tab. **24 Hours** shows the previous complete UTC day, and **12 Months** groups available history by calendar month. Rule usage data is retained for up to one year.
+
 ![Difficulty rules reports](/images/reference/difficulty-rule-reports.png)
 
 ## System rules

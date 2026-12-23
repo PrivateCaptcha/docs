@@ -96,6 +96,7 @@ All API responses follow a standard JSON structure containing `meta`, `data`, an
 | 1212 | Property ID is not valid.                    |
 | 1213 | Duplicate property ID found in request.      |
 | 1214 | Insufficient permissions to update settings. |
+| 1218 | This domain is unavailable. Please contact support. |
 
 {{% /details %}}
 
@@ -432,6 +433,10 @@ Triggers an asynchronous task to create a batch of properties (up to 128). It re
 * **Endpoint:** `/org/{org_id}/properties`
 * **Input:** Array of objects containing `name`, `domain`, and optional settings (`level`, `growth`, `validity_seconds`, `allow_subdomains`, `allow_localhost`, `max_replay_count`).
 * **Output:** Object containing task `id`.
+
+On `main` (pending a tagged release), the API applies the [property domain restrictions]({{< relref "docs/reference/property-settings.md#domain-availability" >}}). When a domain is unavailable, the finished task reports `1218` in that property's `data.result[].code`. Check each item's code in the [task response](#get-task-details) even when the top-level `meta.code` is `1000`.
+
+The API also validates the ASCII form of each hostname. Names with empty labels can fail with `1208`, and the existing localhost and IP address restrictions apply to the normalized hostname. For newly created properties, the `domain` field in the property details preserves the case of hostnames supplied in Unicode.
 
 {{< tabs items="Request,Response" >}}
 {{< tab >}}
