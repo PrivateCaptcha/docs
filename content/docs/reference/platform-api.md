@@ -96,6 +96,7 @@ All API responses follow a standard JSON structure containing `meta`, `data`, an
 | 1212 | Property ID is not valid.                    |
 | 1213 | Duplicate property ID found in request.      |
 | 1214 | Insufficient permissions to update settings. |
+| 1218 | This domain is unavailable. Please contact support. |
 
 {{% /details %}}
 
@@ -415,7 +416,7 @@ curl -X GET https://api.privatecaptcha.com/org/vDWtASYqrB/property/0VgGggmbGa \
 |---|---|---|
 | `id` | string | Unique identifier of the property. |
 | `name` | string | Display name of the property. |
-| `domain` | string | The domain name where the widget is deployed. |
+| `domain` | string | The domain name where the widget is deployed. For newly created properties, Unicode hostnames retain their original casing. |
 | `sitekey` | string | The public key used to integrate the widget. |
 | `level` | integer | Difficulty level of the puzzle. Must be between 1 and 255. |
 | `growth` | string | Difficulty growth rate. Allowed values: `constant`, `slow`, `medium`, `fast`. |
@@ -432,6 +433,8 @@ Triggers an asynchronous task to create a batch of properties (up to 128). It re
 * **Endpoint:** `/org/{org_id}/properties`
 * **Input:** Array of objects containing `name`, `domain`, and optional settings (`level`, `growth`, `validity_seconds`, `allow_subdomains`, `allow_localhost`, `max_replay_count`).
 * **Output:** Object containing task `id`.
+
+Hostnames with empty labels or more than 255 characters (excluding a trailing DNS root dot) are rejected with `1208`. If a domain is unavailable under the [property domain restrictions]({{< relref "docs/reference/property-settings.md#domain" >}}), its entry in the [task result](#get-task-details) has `code: 1218`.
 
 {{< tabs items="Request,Response" >}}
 {{< tab >}}

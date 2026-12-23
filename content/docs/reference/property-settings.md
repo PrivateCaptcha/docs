@@ -15,6 +15,8 @@ We'll go through all property settings that you can change.
 
 You set domain when you create the property in the Portal. You can change the property name, but you **cannot** change Domain in settings.
 
+Private Captcha service domains and their subdomains are reserved. On a trial, you cannot register a domain already protected by an unrelated paid account. This includes subdomains if the existing property has **Allow subdomains** enabled. Unicode and Punycode spellings of the same hostname are treated as the same domain.
+
 ### Subdomains
 
 ![Property settings subdomains](/images/reference/property-settings-subdomains.png)
@@ -121,3 +123,7 @@ Extended script is already supported in our integrations:
 Edge protection allows you to challenge visitors (or bots) before they reach your website.
 
 Documentation is available in a [separate page]({{< relref "docs/reference/edge-protection.md" >}}).
+
+## Reports
+
+The **Requesters** section shows challenge counts and verification rates by client and network. Clients are grouped by operating system, browser, and major browser version. Networks are grouped by IPv4 `/16` or IPv6 `/32` prefix.
