@@ -15,7 +15,7 @@ We'll go through all property settings that you can change.
 
 You set domain when you create the property in the Portal. You can change the property name, but you **cannot** change Domain in settings.
 
-Private Captcha service domains and their subdomains are reserved. On a trial, you cannot register a domain already protected by an unrelated paid account. This includes subdomains if the existing property has **Allow subdomains** enabled. Unicode and Punycode spellings of the same hostname are treated as the same domain.
+Private Captcha service domains and their subdomains are reserved. Unicode and Punycode spellings of the same hostname are treated as the same domain.
 
 ### Subdomains
 
