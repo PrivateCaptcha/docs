@@ -55,7 +55,7 @@ Variable | Example | Description
 `PC_COUNTRY_CODE_HEADER` | `CDN-RequestCountryCode` | HTTP header with 2-letter country code (usually comes from your CDN provider)
 `EE_AUDIT_LOGS_DAYS` | `365` | Enterprise-only config for retention period of audit log history (defaults to `365`)
 `PC_MAINTENANCE_JOB_CONCURRENCY` | `2` | How many maintenance jobs can run in parallel (tune up on a more powerful server)
-`PC_FINGERPRINT_HEADER` | `CDN-JA4` | HTTP header containing a requester fingerprint for puzzle difficulty. With a fingerprint header other than a client-IP header, difficulty also accounts for the client IP and network spread. If the fingerprint is unavailable, the client IP is used.
+`PC_FINGERPRINT_HEADER` | `CDN-JA4` | HTTP header containing a requester fingerprint for puzzle difficulty. If the fingerprint is unavailable, the client IP is used.
 `PC_WIDGET_NOTICE` | `Hello world` | A string that will be shown as a `notice` tooltip on all widgets that have `show_notice` set to `TRUE`.
 `CACHE_DIRECTORY` | `/var/lib/pc/cache` | Local path, if not empty, will be used for cache persistence between restarts (NOTE: no `PC_` prefix)
 `PC_GRADUAL_DATA_CLEANUP` | `true` | If `true`, purges deleted property's usage data _before_ the account is deleted (`false` by default)
