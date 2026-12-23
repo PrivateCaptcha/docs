@@ -184,7 +184,7 @@ When the request is matched to a few rules and same action is applied (e.g. `Dif
 
 ## Reports
 
-Usage reports are available only on property level and show how many times property rules were triggered.
+The **Rule Usage** chart in a property's **Reports** tab shows how often property and organization rules matched. The **24 Hours** view shows the previous UTC day. Daily rule usage is retained for one year, and the **12 Months** view groups available history by month.
 
 ![Difficulty rules reports](/images/reference/difficulty-rule-reports.png)
 
