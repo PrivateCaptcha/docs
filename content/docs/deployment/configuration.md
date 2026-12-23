@@ -71,11 +71,3 @@ Variable | Example | Description
 
 > [!WARNING]
 > It's not recommended to modify leak rate configuration unless you **really** know what you're doing.
-
-## Local admin endpoints
-
-Send `PC_LOCAL_API_KEY` in the `X-API-Key` header when calling these endpoints on `PC_LOCAL_ADDRESS`.
-
-- `DELETE /throttling` clears the server's cached user throttling decisions.
-- `POST /maintenance/ondemand/backfill_property_domains_job` backfills normalized hostnames for existing properties. The optional JSON fields are `batch_size` (default `1000`) and `limit` (maximum number of batches; `0` runs until complete).
-- `POST /maintenance/periodic/garbage_collect_data_job` accepts an optional `expired_api_key_age` JSON field in nanoseconds. Expired keys are deleted after 90 days by default.
