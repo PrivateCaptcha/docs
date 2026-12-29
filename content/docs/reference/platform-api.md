@@ -322,7 +322,7 @@ Retrieves puzzle request totals across all properties in an organization. Requir
 * **Method:** `GET`
 * **Endpoint:** `/org/{org_id}/stats/{period}`
 * **Period:** `24h` for hourly buckets, `7d` or `30d` for daily buckets, and `1y` for monthly buckets.
-* **Output:** A chronological array of counts keyed by UTC RFC 3339 bucket start time. Only buckets with requests are included. With no requests, the array is empty (`[]`).
+* **Output:** A chronological array with `timestamp` (UTC RFC 3339 bucket start) and `requested` (puzzle request count) per bucket. Only buckets with requests are included. With no requests, the array is empty (`[]`).
 
 An unsupported period returns HTTP `400`. An invalid organization ID returns `meta.code` `1109`. HTTP `503` indicates that statistics are temporarily unavailable.
 
@@ -341,8 +341,7 @@ curl -X GET https://api.privatecaptcha.com/org/vDWtASYqrB/stats/24h \
 {
   "meta": { "code": 1000, "description": "OK", "request_id": "req_12345" },
   "data": [
-    { "2026-06-10T12:00:00Z": 42 },
-    { "2026-06-10T13:00:00Z": 18 }
+    { "timestamp": "2026-06-10T12:00:00Z", "requested": 42 }
   ]
 }
 ```
@@ -577,7 +576,7 @@ Retrieves puzzle request and verification totals for a single property. Requires
 * **Method:** `GET`
 * **Endpoint:** `/org/{org_id}/property/{property_id}/stats/{period}`
 * **Period:** `24h` for hourly buckets, `7d` or `30d` for daily buckets, and `1y` for monthly buckets.
-* **Output:** An object with `requested` (puzzle requests), `verified` (successful verifications), and `failed` (failed verifications). Each series is a chronological array of counts keyed by UTC RFC 3339 bucket start time. With no activity, the series are empty arrays (`[]`).
+* **Output:** A chronological array with `timestamp` (UTC RFC 3339 bucket start), `requested` (puzzle requests), `verified` (successful verifications), and `failed` (failed verifications) per bucket. With no requests or verifications, the array is empty (`[]`).
 
 An unsupported period returns HTTP `400`. Invalid organization and property IDs return `meta.code` values `1109` and `1212`, respectively. HTTP `503` indicates that statistics are temporarily unavailable.
 
@@ -595,11 +594,10 @@ curl -X GET https://api.privatecaptcha.com/org/vDWtASYqrB/property/0VgGggmbGa/st
 ```json
 {
   "meta": { "code": 1000, "description": "OK", "request_id": "req_12345" },
-  "data": {
-    "requested": [{ "2026-06-10T12:00:00Z": 20 }],
-    "verified": [{ "2026-06-10T12:00:00Z": 16 }],
-    "failed": [{ "2026-06-10T12:00:00Z": 2 }]
-  }
+  "data": [
+    { "timestamp": "2026-06-10T12:00:00Z", "requested": 18, "verified": 15, "failed": 2 },
+    { "timestamp": "2026-06-10T13:00:00Z", "requested": 0, "verified": 1, "failed": 0 }
+  ]
 }
 ```
 
