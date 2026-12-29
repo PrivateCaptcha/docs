@@ -315,6 +315,41 @@ curl -X DELETE https://api.privatecaptcha.com/org \
 {{< /tab >}}
 {{< /tabs >}}
 
+### Get Organization Statistics
+
+Retrieves puzzle request totals across all properties in an organization. Requires a Portal API key with access to the requested organization.
+
+* **Method:** `GET`
+* **Endpoint:** `/org/{org_id}/stats/{period}`
+* **Period:** `24h` for hourly buckets, `7d` or `30d` for daily buckets, and `1y` for monthly buckets.
+* **Output:** A chronological array of counts keyed by UTC RFC 3339 bucket start time. Only buckets with requests are included. With no requests, the array is empty (`[]`).
+
+An unsupported period returns HTTP `400`. An invalid organization ID returns `meta.code` `1109`. HTTP `503` indicates that statistics are temporarily unavailable.
+
+{{< tabs items="Request,Response" >}}
+{{< tab >}}
+
+```bash
+curl -X GET https://api.privatecaptcha.com/org/vDWtASYqrB/stats/24h \
+  -H "X-API-Key: your-portal-api-key"
+```
+
+{{< /tab >}}
+{{< tab >}}
+
+```json
+{
+  "meta": { "code": 1000, "description": "OK", "request_id": "req_12345" },
+  "data": [
+    { "2026-06-10T12:00:00Z": 42 },
+    { "2026-06-10T13:00:00Z": 18 }
+  ]
+}
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ## Properties
 
 ### Get Org Properties
@@ -535,18 +570,41 @@ curl -X DELETE https://api.privatecaptcha.com/properties \
 {{< /tab >}}
 {{< /tabs >}}
 
-## Puzzle statistics
+### Get Property Statistics
 
-These endpoints require Enterprise and a Portal API key with access to the requested organization. Read-only keys are supported.
+Retrieves puzzle request and verification totals for a single property. Requires a Portal API key with access to the requested organization.
 
-| Endpoint | Response `data` |
-|---|---|
-| `GET /org/{org_id}/stats/{period}` | Puzzle request totals across all properties, with only buckets that have requests. |
-| `GET /org/{org_id}/property/{property_id}/stats/{period}` | An object with `requested` (puzzle requests), `verified` (successful verifications), and `failed` (failed verifications). |
+* **Method:** `GET`
+* **Endpoint:** `/org/{org_id}/property/{property_id}/stats/{period}`
+* **Period:** `24h` for hourly buckets, `7d` or `30d` for daily buckets, and `1y` for monthly buckets.
+* **Output:** An object with `requested` (puzzle requests), `verified` (successful verifications), and `failed` (failed verifications). Each series is a chronological array of counts keyed by UTC RFC 3339 bucket start time. With no activity, the series are empty arrays (`[]`).
 
-Use `24h` for hourly buckets, `7d` or `30d` for daily buckets, and `1y` for monthly buckets. Each series is a chronological array of objects like `{"2026-06-10T12:00:00Z": 42}`, keyed by the bucket's UTC RFC 3339 start time. With no activity, the series are empty arrays (`[]`).
+An unsupported period returns HTTP `400`. Invalid organization and property IDs return `meta.code` values `1109` and `1212`, respectively. HTTP `503` indicates that statistics are temporarily unavailable.
 
-An unsupported period returns HTTP `400`. Invalid organization and property IDs use the existing `meta.code` values `1109` and `1212`, respectively. HTTP `503` indicates that statistics are temporarily unavailable.
+{{< tabs items="Request,Response" >}}
+{{< tab >}}
+
+```bash
+curl -X GET https://api.privatecaptcha.com/org/vDWtASYqrB/property/0VgGggmbGa/stats/24h \
+  -H "X-API-Key: your-portal-api-key"
+```
+
+{{< /tab >}}
+{{< tab >}}
+
+```json
+{
+  "meta": { "code": 1000, "description": "OK", "request_id": "req_12345" },
+  "data": {
+    "requested": [{ "2026-06-10T12:00:00Z": 20 }],
+    "verified": [{ "2026-06-10T12:00:00Z": 16 }],
+    "failed": [{ "2026-06-10T12:00:00Z": 2 }]
+  }
+}
+```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Async Tasks
 
