@@ -180,11 +180,11 @@ All rules defined on the Organization level will **always** apply to all propert
 
 ### Multiple applied rules
 
-When the request is matched to a few rules and same action is applied (e.g. `Difficulty level` adjustment, but with different values), only last modification is preserved (aka _"last-write wins"_).
+The last matching rule wins for each setting. Difficulty level adjustments use the property's base difficulty and do not stack.
 
 ## Reports
 
-The **Rule Usage** chart in a property's **Reports** tab shows how often property and organization rules matched. The **24 Hours** view shows the previous UTC day. Daily rule usage is retained for one year, and the **12 Months** view groups available history by month.
+The **Rule Usage** chart in a property's **Reports** tab shows up to five of the most-used property and organization rules, with remaining usage grouped under **Other**. The **24 Hours** view shows the previous UTC day. Daily rule usage is retained for one year, and the **12 Months** view groups available history by month.
 
 ![Difficulty rules reports](/images/reference/difficulty-rule-reports.png)
 
