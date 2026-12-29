@@ -6,7 +6,7 @@ date: 2025-12-19T17:50:22+01:00
 > [!NOTE]
 > API is also available [here](https://petstore.swagger.io/?url=https://raw.githubusercontent.com/PrivateCaptcha/PrivateCaptcha/refs/heads/main/docs/openapi.yaml) as Swagger / OpenAPI definition.
 
-This reference documentation describes the Portal API for Private Captcha, which allows for the management of organizations, properties, and asynchronous tasks.
+The Portal API manages organizations, properties, and asynchronous tasks and exports puzzle statistics.
 
 <div class="pc-callout">
 {{< callout type="warning" >}}If you are looking for an API to verify captcha challenges, see [Verify API]({{< relref "docs/reference/verify-api.md" >}}).{{</callout>}}
@@ -534,6 +534,20 @@ curl -X DELETE https://api.privatecaptcha.com/properties \
 
 {{< /tab >}}
 {{< /tabs >}}
+
+## Puzzle statistics
+
+These endpoints require Enterprise and a Portal API key with access to the requested organization. Read-only keys are supported.
+
+| Endpoint | Response `data` |
+|---|---|
+| `GET /org/{org_id}/stats/{period}` | Puzzle request totals across all properties, with only buckets that have requests. |
+| `GET /org/{org_id}/property/{property_id}/stats/{period}` | An object with `requested` (puzzle requests), `verified` (successful verifications), and `failed` (failed verifications). |
+
+Use `24h` for hourly buckets, `7d` or `30d` for daily buckets, and `1y` for monthly buckets. Each series is a chronological array of objects like `{"2026-06-10T12:00:00Z": 42}`, keyed by the bucket's UTC RFC 3339 start time. With no activity, the series are empty arrays (`[]`).
+
+An unsupported period returns HTTP `400`. Invalid organization and property IDs use the existing `meta.code` values `1109` and `1212`, respectively. HTTP `503` indicates that statistics are temporarily unavailable.
+
 ## Async Tasks
 
 ### Get Task details

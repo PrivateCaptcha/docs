@@ -126,4 +126,6 @@ Documentation is available in a [separate page]({{< relref "docs/reference/edge-
 
 ## Reports
 
-The **Requesters** section shows challenge counts and verification rates by client and network. Clients are grouped by operating system, browser, and major browser version. Networks are grouped by IPv4 `/16` or IPv6 `/32` prefix.
+The **Captcha Requests** chart shows puzzle requests, successful verifications, and failed verifications separately.
+
+The **Requesters** section shows challenge counts and verification rates in separate client and network tables. Clients are grouped by operating system, browser, and major browser version. Networks are grouped by IPv4 `/16` or IPv6 `/32` prefix.
