@@ -959,7 +959,7 @@ data-alert="note" class="hextra-alert"
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;PC_FINGERPRINT_HEADER&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;CDN-JA4&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;HTTP header with a fingerprint hash, used for puzzle difficulty calculation instead of IP address.&lt;/td&gt;
+&lt;td&gt;HTTP header containing a requester fingerprint for puzzle difficulty. Per-client difficulty uses both the fingerprint and the client IP for headers like &lt;code&gt;CDN-JA4&lt;/code&gt;. If the fingerprint is unavailable, it uses the client IP alone.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;PC_WIDGET_NOTICE&lt;/code&gt;&lt;/td&gt;

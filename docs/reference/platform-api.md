@@ -3,7 +3,7 @@
 > [!NOTE]
 > API is also available [here](https://petstore.swagger.io/?url=https://raw.githubusercontent.com/PrivateCaptcha/PrivateCaptcha/refs/heads/main/docs/openapi.yaml) as Swagger / OpenAPI definition.
 
-This reference documentation describes the Portal API for Private Captcha, which allows for the management of organizations, properties, and asynchronous tasks.
+The Portal API manages organizations, properties, and asynchronous tasks and exports puzzle statistics.
 
 <div class="pc-callout">
 {{< callout type="warning" >}}If you are looking for an API to verify captcha challenges, see [Verify API]({{< relref "docs/reference/verify-api.md" >}}).{{</callout>}}
@@ -93,6 +93,7 @@ All API responses follow a standard JSON structure containing `meta`, `data`, an
 | 1212 | Property ID is not valid.                    |
 | 1213 | Duplicate property ID found in request.      |
 | 1214 | Insufficient permissions to update settings. |
+| 1218 | This domain is unavailable. Please contact support. |
 
 {{% /details %}}
 
@@ -311,6 +312,40 @@ curl -X DELETE https://api.privatecaptcha.com/org \
 {{< /tab >}}
 {{< /tabs >}}
 
+### Get Organization Statistics
+
+Retrieves puzzle request totals across all properties in an organization. Requires a Portal API key with access to the requested organization.
+
+* **Method:** `GET`
+* **Endpoint:** `/org/{org_id}/stats/{period}`
+* **Period:** `24h` for hourly buckets, `7d` or `30d` for daily buckets, and `1y` for monthly buckets.
+* **Output:** A chronological array with `timestamp` (UTC RFC 3339 bucket start) and `requested` (puzzle request count) per bucket. Only buckets with requests are included. With no requests, the array is empty (`[]`).
+
+An unsupported period returns HTTP `400`. An invalid organization ID returns `meta.code` `1109`. HTTP `503` indicates that statistics are temporarily unavailable.
+
+{{< tabs items="Request,Response" >}}
+{{< tab >}}
+
+```bash
+curl -X GET https://api.privatecaptcha.com/org/vDWtASYqrB/stats/24h \
+  -H "X-API-Key: your-portal-api-key"
+```
+
+{{< /tab >}}
+{{< tab >}}
+
+```json
+{
+  "meta": { "code": 1000, "description": "OK", "request_id": "req_12345" },
+  "data": [
+    { "timestamp": "2026-06-10T12:00:00Z", "requested": 42 }
+  ]
+}
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ## Properties
 
 ### Get Org Properties
@@ -412,7 +447,7 @@ curl -X GET https://api.privatecaptcha.com/org/vDWtASYqrB/property/0VgGggmbGa \
 |---|---|---|
 | `id` | string | Unique identifier of the property. |
 | `name` | string | Display name of the property. |
-| `domain` | string | The domain name where the widget is deployed. |
+| `domain` | string | The domain name where the widget is deployed. For newly created properties, Unicode hostnames retain their original casing. |
 | `sitekey` | string | The public key used to integrate the widget. |
 | `level` | integer | Difficulty level of the puzzle. Must be between 1 and 255. |
 | `growth` | string | Difficulty growth rate. Allowed values: `constant`, `slow`, `medium`, `fast`. |
@@ -429,6 +464,8 @@ Triggers an asynchronous task to create a batch of properties (up to 128). It re
 * **Endpoint:** `/org/{org_id}/properties`
 * **Input:** Array of objects containing `name`, `domain`, and optional settings (`level`, `growth`, `validity_seconds`, `allow_subdomains`, `allow_localhost`, `max_replay_count`).
 * **Output:** Object containing task `id`.
+
+Hostnames with empty labels or more than 255 characters (excluding a trailing DNS root dot) are rejected with `1208`. If a domain is unavailable under the [property domain restrictions]({{< relref "docs/reference/property-settings.md#domain" >}}), its entry in the [task result](#get-task-details) has `code: 1218`.
 
 {{< tabs items="Request,Response" >}}
 {{< tab >}}
@@ -528,6 +565,42 @@ curl -X DELETE https://api.privatecaptcha.com/properties \
 
 {{< /tab >}}
 {{< /tabs >}}
+
+### Get Property Statistics
+
+Retrieves puzzle request and verification totals for a single property. Requires a Portal API key with access to the requested organization.
+
+* **Method:** `GET`
+* **Endpoint:** `/org/{org_id}/property/{property_id}/stats/{period}`
+* **Period:** `24h` for hourly buckets, `7d` or `30d` for daily buckets, and `1y` for monthly buckets.
+* **Output:** A chronological array with `timestamp` (UTC RFC 3339 bucket start), `requested` (puzzle requests), `verified` (successful verifications), and `failed` (failed verifications) per bucket. With no requests or verifications, the array is empty (`[]`).
+
+An unsupported period returns HTTP `400`. Invalid organization and property IDs return `meta.code` values `1109` and `1212`, respectively. HTTP `503` indicates that statistics are temporarily unavailable.
+
+{{< tabs items="Request,Response" >}}
+{{< tab >}}
+
+```bash
+curl -X GET https://api.privatecaptcha.com/org/vDWtASYqrB/property/0VgGggmbGa/stats/24h \
+  -H "X-API-Key: your-portal-api-key"
+```
+
+{{< /tab >}}
+{{< tab >}}
+
+```json
+{
+  "meta": { "code": 1000, "description": "OK", "request_id": "req_12345" },
+  "data": [
+    { "timestamp": "2026-06-10T12:00:00Z", "requested": 18, "verified": 15, "failed": 2 },
+    { "timestamp": "2026-06-10T13:00:00Z", "requested": 0, "verified": 1, "failed": 0 }
+  ]
+}
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ## Async Tasks
 
 ### Get Task details

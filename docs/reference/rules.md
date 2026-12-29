@@ -177,11 +177,11 @@ All rules defined on the Organization level will **always** apply to all propert
 
 ### Multiple applied rules
 
-When the request is matched to a few rules and same action is applied (e.g. `Difficulty level` adjustment, but with different values), only last modification is preserved (aka _"last-write wins"_).
+The last matching rule wins for each setting. Difficulty level adjustments use the property's base difficulty and do not stack.
 
 ## Reports
 
-Usage reports are available only on property level and show how many times property rules were triggered.
+The **Rule Usage** chart in a property's **Reports** tab shows up to five of the most-used property and organization rules, with remaining usage grouped under **Other**. The **24 Hours** view shows the previous UTC day. Daily rule usage is retained for one year, and the **12 Months** view groups available history by month.
 
 ![Difficulty rules reports](/images/reference/difficulty-rule-reports.png)
 
@@ -200,3 +200,4 @@ You can also change both [Growth](#difficulty-growth) and [Level](#difficulty-le
 SaaS version of [Private Captcha]({{< domain >}}) has different limits for number of Organization-level and Property-level rules (subject to having specific add-ons). By default every Property has 1 rule included.
 
 Self-hosted version (_"Enterprise Edition"_) has no rule limit, while _"Community Edition"_ does not have the rules feature at all.
+
