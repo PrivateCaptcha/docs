@@ -52,5 +52,8 @@
         "matchUpdateTypes": ["patch"],
         "automerge": true
     }
+  ],
+  "ignorePaths": [
+    "**/_vendor/**"
   ]
 }
