@@ -3247,7 +3247,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;
 &lt;h3 data-hextra-search-id="get-organization-statistics"&gt;Get Organization Statistics&lt;span class="hx:absolute hx:-mt-20" id="get-organization-statistics"&gt;&lt;/span&gt;
-&lt;a href="#get-organization-statistics" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Retrieves puzzle request totals across all properties in an organization. Requires a Portal API key with access to the requested organization.&lt;/p&gt;
+&lt;a href="#get-organization-statistics" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Retrieves puzzle request totals across all properties in an organization. Enterprise only. Requires an active subscription and a Portal API key with access to the organization. Read-only keys are supported.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Method:&lt;/strong&gt; &lt;code&gt;GET&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Endpoint:&lt;/strong&gt; &lt;code&gt;/org/{org_id}/stats/{period}&lt;/code&gt;&lt;/li&gt;
@@ -3615,12 +3615,12 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;
 &lt;h3 data-hextra-search-id="get-property-statistics"&gt;Get Property Statistics&lt;span class="hx:absolute hx:-mt-20" id="get-property-statistics"&gt;&lt;/span&gt;
-&lt;a href="#get-property-statistics" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Retrieves puzzle request and verification totals for a single property. Requires a Portal API key with access to the requested organization.&lt;/p&gt;
+&lt;a href="#get-property-statistics" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Retrieves puzzle request and verification totals for a single property. Enterprise only. Requires an active subscription and a Portal API key with access to the organization. Read-only keys are supported.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Method:&lt;/strong&gt; &lt;code&gt;GET&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Endpoint:&lt;/strong&gt; &lt;code&gt;/org/{org_id}/property/{property_id}/stats/{period}&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Period:&lt;/strong&gt; &lt;code&gt;24h&lt;/code&gt; for hourly buckets, &lt;code&gt;7d&lt;/code&gt; or &lt;code&gt;30d&lt;/code&gt; for daily buckets, and &lt;code&gt;1y&lt;/code&gt; for monthly buckets.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Output:&lt;/strong&gt; A chronological array with &lt;code&gt;timestamp&lt;/code&gt; (UTC RFC 3339 bucket start), &lt;code&gt;requested&lt;/code&gt; (puzzle requests), &lt;code&gt;verified&lt;/code&gt; (successful verifications), and &lt;code&gt;failed&lt;/code&gt; (failed verifications) per bucket. With no requests or verifications, the array is empty (&lt;code&gt;[]&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Output:&lt;/strong&gt; A chronological array with &lt;code&gt;timestamp&lt;/code&gt; (UTC RFC 3339 bucket start), &lt;code&gt;requested&lt;/code&gt; (puzzle requests), &lt;code&gt;verified&lt;/code&gt; (successful verifications), and &lt;code&gt;failed&lt;/code&gt; (failed verifications) per bucket. Buckets without activity have zero counts. If the entire period has no activity, the array is empty (&lt;code&gt;[]&lt;/code&gt;).&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;An unsupported period returns HTTP &lt;code&gt;400&lt;/code&gt;. Invalid organization and property IDs return &lt;code&gt;meta.code&lt;/code&gt; values &lt;code&gt;1109&lt;/code&gt; and &lt;code&gt;1212&lt;/code&gt;, respectively. HTTP &lt;code&gt;503&lt;/code&gt; indicates that statistics are temporarily unavailable.&lt;/p&gt;
 &lt;div class="hextra-scrollbar hx:overflow-x-auto hx:overflow-y-hidden hx:overscroll-x-contain"&gt;

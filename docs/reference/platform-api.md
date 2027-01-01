@@ -314,7 +314,7 @@ curl -X DELETE https://api.privatecaptcha.com/org \
 
 ### Get Organization Statistics
 
-Retrieves puzzle request totals across all properties in an organization. Requires a Portal API key with access to the requested organization.
+Retrieves puzzle request totals across all properties in an organization. Enterprise only. Requires an active subscription and a Portal API key with access to the organization. Read-only keys are supported.
 
 * **Method:** `GET`
 * **Endpoint:** `/org/{org_id}/stats/{period}`
@@ -568,12 +568,12 @@ curl -X DELETE https://api.privatecaptcha.com/properties \
 
 ### Get Property Statistics
 
-Retrieves puzzle request and verification totals for a single property. Requires a Portal API key with access to the requested organization.
+Retrieves puzzle request and verification totals for a single property. Enterprise only. Requires an active subscription and a Portal API key with access to the organization. Read-only keys are supported.
 
 * **Method:** `GET`
 * **Endpoint:** `/org/{org_id}/property/{property_id}/stats/{period}`
 * **Period:** `24h` for hourly buckets, `7d` or `30d` for daily buckets, and `1y` for monthly buckets.
-* **Output:** A chronological array with `timestamp` (UTC RFC 3339 bucket start), `requested` (puzzle requests), `verified` (successful verifications), and `failed` (failed verifications) per bucket. With no requests or verifications, the array is empty (`[]`).
+* **Output:** A chronological array with `timestamp` (UTC RFC 3339 bucket start), `requested` (puzzle requests), `verified` (successful verifications), and `failed` (failed verifications) per bucket. Buckets without activity have zero counts. If the entire period has no activity, the array is empty (`[]`).
 
 An unsupported period returns HTTP `400`. Invalid organization and property IDs return `meta.code` values `1109` and `1212`, respectively. HTTP `503` indicates that statistics are temporarily unavailable.
 
